@@ -5,7 +5,6 @@
 #include "traffic_light.h"
 #include "fsm_mode.h"
 
-/* Dedicated bench Tuning preview; normal traffic interlock stays intact. */
 void fsm_tuning_enter(void)
 {
     app_draft = app_times;
@@ -15,23 +14,48 @@ void fsm_tuning_enter(void)
 
 void fsm_tuning_run(void)
 {
-    /* The mode manager holds all-red during the transition. */
-    if (app_mode != MODE_TUNING || app_clearance) return;
+    /* Wait until the all-red transition has finished. */
+    if (app_mode != MODE_TUNING || app_clearance) {
+        return;
+    }
 
-    if (button_take_press(BTN_NEXT))
+    if (button_take_press(BTN_NEXT)) {
         app_selected = (app_selected + 1U) % 3U;
+    }
 
-    uint8_t up = button_take_press(BTN_PLUS);
-    uint8_t down = button_take_press(BTN_MINUS);
-    uint8_t *v = app_selected == 0U ? &app_draft.red :
-                 app_selected == 1U ? &app_draft.green : &app_draft.yellow;
+    uint8_t increase = button_take_press(BTN_PLUS);
+    uint8_t decrease = button_take_press(BTN_MINUS);
+    uint8_t *duration;
 
-    if (up && !down && *v < HW_MAX_SECONDS) ++*v;
-    if (down && !up && *v > HW_MIN_SECONDS) --*v;
-    if (up || down) app_invalid = 0U;
+    if (app_selected == 0U) {
+        duration = &app_draft.red;
+    } else if (app_selected == 1U) {
+        duration = &app_draft.green;
+    } else {
+        duration = &app_draft.yellow;
+    }
 
-    /* app_selected uses R/G/Y; LightColor uses R/Y/G: map explicitly. */
-    LightColor selected = app_selected == 0U ? LIGHT_RED :
-                          app_selected == 1U ? LIGHT_GREEN : LIGHT_YELLOW;
-    if (!traffic_tuning_preview(selected)) fsm_fault();
+    if (increase && !decrease && *duration < HW_MAX_SECONDS) {
+        (*duration)++;
+    }
+    if (decrease && !increase && *duration > HW_MIN_SECONDS) {
+        (*duration)--;
+    }
+    if (increase || decrease) {
+        app_invalid = 0U;
+    }
+
+    /* Selection order is red, green, yellow, not the LightColor order. */
+    LightColor color;
+    if (app_selected == 0U) {
+        color = LIGHT_RED;
+    } else if (app_selected == 1U) {
+        color = LIGHT_GREEN;
+    } else {
+        color = LIGHT_YELLOW;
+    }
+
+    if (!traffic_tuning_preview(color)) {
+        fsm_fault();
+    }
 }
