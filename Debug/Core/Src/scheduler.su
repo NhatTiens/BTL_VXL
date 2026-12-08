@@ -1,0 +1,12 @@
+scheduler.c:13:17:lock_irq	16	static,ignoring_inline_asm
+scheduler.c:20:13:unlock_irq	24	static,ignoring_inline_asm
+scheduler.c:25:13:refresh_head	12	static
+scheduler.c:31:13:rebase	24	static
+scheduler.c:44:16:insert_task	40	static
+scheduler.c:67:6:SCH_Init	40	static
+scheduler.c:77:10:SCH_Add_Task	80	static
+scheduler.c:90:9:SCH_Delete_Task	56	static
+scheduler.c:111:6:SCH_Update	8	static
+scheduler.c:118:6:SCH_Dispatch_Tasks	80	static
+scheduler.c:145:10:SCH_GetTick	16	static
+scheduler.c:152:9:SCH_GetTaskCount	16	static

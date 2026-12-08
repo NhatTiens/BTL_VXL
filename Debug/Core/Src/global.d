@@ -1,0 +1,6 @@
+Core/Src/global.o: ../Core/Src/global.c ../Core/Inc/global.h \
+ ../Core/Inc/hardware_config.h
+
+../Core/Inc/global.h:
+
+../Core/Inc/hardware_config.h:

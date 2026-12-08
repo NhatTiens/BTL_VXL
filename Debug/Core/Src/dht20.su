@@ -1,0 +1,5 @@
+dht20.c:10:9:dht20_crc	24	static
+dht20.c:18:9:dht20_decode	32	static
+dht20.c:26:6:dht20_init	8	static
+dht20.c:27:13:fail	16	static
+dht20.c:28:6:dht20_run	32	static

@@ -1,0 +1,6 @@
+self_test.c:5:13:one	8	static
+self_test.c:6:13:tie	8	static
+self_test.c:7:13:canceled	4	static
+self_test.c:8:13:cancel	8	static
+self_test.c:9:13:verify	8	static
+self_test.c:15:9:self_test_schedule	8	static

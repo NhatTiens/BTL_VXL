@@ -1,0 +1,5 @@
+board_io.c:5:9:board_button_raw	16	static
+board_io.c:15:6:board_traffic_raw	24	static
+board_io.c:22:6:board_led	16	static
+board_io.c:26:9:board_i2c_write	24	static
+board_io.c:29:9:board_i2c_read	24	static

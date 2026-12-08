@@ -1,0 +1,7 @@
+lcd.c:11:16:nibble	16	static
+lcd.c:15:16:half	24	static
+lcd.c:16:16:send	24	static
+lcd.c:21:6:lcd_init	8	static
+lcd.c:22:6:lcd_set_lines	32	static
+lcd.c:26:13:failed	16	static
+lcd.c:27:6:lcd_run	24	static

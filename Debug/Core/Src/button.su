@@ -1,0 +1,6 @@
+button.c:8:6:button_flush	16	static
+button.c:9:6:button_init	24	static
+button.c:16:6:button_reading	24	static
+button.c:35:9:button_take_press	24	static
+button.c:36:9:button_take_long	24	static
+button.c:37:9:button_down	16	static

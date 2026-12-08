@@ -1,0 +1,3 @@
+fsm_manual.c:7:13:phase_start	16	static
+fsm_manual.c:14:6:fsm_manual_enter	8	static
+fsm_manual.c:15:6:fsm_manual_run	16	static

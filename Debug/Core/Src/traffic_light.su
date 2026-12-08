@@ -1,0 +1,9 @@
+traffic_light.c:6:13:raw	16	static
+traffic_light.c:7:6:traffic_init	24	static
+traffic_light.c:15:9:traffic_map_valid	24	static
+traffic_light.c:20:9:traffic_enable	8	static
+traffic_light.c:21:6:traffic_calibration_raw	16	static
+traffic_light.c:22:9:traffic_set_pair	16	static
+traffic_light.c:31:9:traffic_tuning_preview	16	static
+traffic_light.c:47:9:traffic_all_red	8	static
+traffic_light.c:48:9:traffic_apply_phase	16	static
